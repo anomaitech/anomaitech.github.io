@@ -272,7 +272,7 @@ window.SITE = {
           year: "2025",
           title: "A multi-source approach to groundwater storage and recharge assessment in the Volta Basin",
           venue: "Science of the Total Environment, 1001, 180421",
-          link: "",
+          link: "https://doi.org/10.1016/j.scitotenv.2025.180421",
         },
       ],
     },
