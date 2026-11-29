@@ -265,7 +265,7 @@ window.SITE = {
           year: "2026",
           title: "Fast Event-Driven Pedestrian Crossing Detection Using Spiking Neural Networks with Adaptive Modulation",
           venue: "Intelligent Systems Conference (IntelliSys), 357–377",
-          link: "",
+          link: "https://doi.org/10.1007/978-3-032-35078-7_21",
         },
         {
           authors: "Barbosa, S.A., Jones, N.L., Williams, G.P., Teklu, H., Yidana, S.M., Pulla, S.T., et al.",
