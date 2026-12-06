@@ -142,10 +142,13 @@
 
   fetch("assets/geoai/transit_safety.json").then(function (r) { return r.json(); }).then(function (D) {
     var canvas = L.canvas({ padding: 0.3 });
+    // Stops get their own pane underneath the crashes.
+    smap.createPane("stops").style.zIndex = 390;
+    var stopCanvas = L.canvas({ padding: 0.3, pane: "stops" });
     L.geoJSON(D.counties, { style: { color: "#0d2538", weight: 1.2, fill: false, dashArray: "4 4" }, interactive: false }).addTo(smap);
 
     var stops = L.layerGroup(D.stops.map(function (s) {
-      return L.circleMarker([s[0], s[1]], { renderer: canvas, radius: 2, stroke: false, fillColor: "#1f8a87", fillOpacity: 0.55, interactive: false });
+      return L.circleMarker([s[0], s[1]], { renderer: stopCanvas, pane: "stops", radius: 2, stroke: false, fillColor: "#1f8a87", fillOpacity: 0.55, interactive: false });
     }));
     // Draw the least severe first so fatal crashes stay visible on top.
     var order = D.crashes.map(function (c, i) { return i; }).sort(function (a, b) { return D.crashes[a][2] - D.crashes[b][2]; });
