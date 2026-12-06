@@ -42,13 +42,6 @@
 
   var WORK = [
     {
-      where: "Notebook · Utah",
-      title: "Pedestrian crashes and transit access",
-      text: "Spatial analysis of pedestrian crashes in the Utah Transit Authority service area. Earth Engine computes each crash's distance to the nearest intersection and bus stop, and an XGBoost model then relates crash severity to those distances, weather, speed and driver age.",
-      tags: ["Earth Engine", "geemap", "XGBoost", "Road safety"],
-      links: [["Open notebook ↗", "https://colab.research.google.com/drive/1SW_6lL-KankEs-vDj8prsvMQDufiFNRo?usp=sharing"]]
-    },
-    {
       where: "Published study · Utah",
       title: "Groundwater storage in the Great Salt Lake Basin",
       text: "Basin-wide groundwater storage change for 2002–2024 from GRACE and GRACE-FO satellite gravity, GLDAS, CHIRPS and well records, checked against an independent GPS-based estimate.",
@@ -137,4 +130,81 @@
     });
   });
   map.on("click", function () { map.scrollWheelZoom.enable(); });
+
+  /* ---------- Crashes and transit ---------- */
+  var SEV_COLORS = ["#9bb7c4", "#f2d16b", "#f0a04b", "#d1495b", "#5c1a33"];
+  var smap = L.map("smap", { scrollWheelZoom: false, preferCanvas: true });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(smap);
+  smap.setView([40.66, -111.9], 10);
+  smap.on("click", function () { smap.scrollWheelZoom.enable(); });
+
+  fetch("assets/geoai/transit_safety.json").then(function (r) { return r.json(); }).then(function (D) {
+    var canvas = L.canvas({ padding: 0.3 });
+    L.geoJSON(D.counties, { style: { color: "#0d2538", weight: 1.2, fill: false, dashArray: "4 4" }, interactive: false }).addTo(smap);
+
+    var stops = L.layerGroup(D.stops.map(function (s) {
+      return L.circleMarker([s[0], s[1]], { renderer: canvas, radius: 2, stroke: false, fillColor: "#1f8a87", fillOpacity: 0.55, interactive: false });
+    }));
+    // Draw the least severe first so fatal crashes stay visible on top.
+    var order = D.crashes.map(function (c, i) { return i; }).sort(function (a, b) { return D.crashes[a][2] - D.crashes[b][2]; });
+    var markers = [];
+    order.forEach(function (i) {
+      var c = D.crashes[i];
+      var m = L.circleMarker([c[0], c[1]], { renderer: canvas, radius: 4, weight: 0.6, color: "#fff", fillColor: SEV_COLORS[c[2]], fillOpacity: 0.9 });
+      m.bindPopup("<b>" + esc(D.sev[c[2]]) + "</b><br>" + c[3] + " · " + esc(D.light[c[4]]) +
+        "<br>" + c[5] + " m to an intersection<br>" + c[6] + " m to a transit stop");
+      m.addTo(smap); markers[i] = m;
+    });
+
+    document.getElementById("sev-key").innerHTML = D.sev.map(function (n, i) {
+      return '<li><span style="background:' + SEV_COLORS[i] + '"></span>' + esc(n) + "</li>";
+    }).join("");
+
+    var ref = 5, refBtns = document.querySelectorAll(".seg.wide button");
+    var distEl = document.getElementById("dist"), yearEl = document.getElementById("year");
+    var fmt = function (n) { return n.toLocaleString("en-US"); };
+
+    function update() {
+      var maxD = +distEl.value, yr = +yearEl.value, bins = 20, hist = [], sev = [0, 0, 0, 0, 0], pool = 0, n = 0, i;
+      for (i = 0; i < bins; i++) hist.push(0);
+      D.crashes.forEach(function (c, idx) {
+        var inYear = !yr || c[3] === yr, hit = inYear && c[ref] <= maxD;
+        if (inYear) pool++;
+        if (hit) { n++; sev[c[2]]++; hist[Math.min(bins - 1, Math.floor(c[ref] / maxD * bins))]++; }
+        markers[idx].setStyle(hit ? { fillColor: SEV_COLORS[c[2]], fillOpacity: 0.9, opacity: 1, radius: 4 }
+                                  : { fillColor: "#8a99a3", fillOpacity: inYear ? 0.22 : 0, opacity: 0, radius: 3 });
+      });
+      var what = ref === 5 ? "an intersection" : "a transit stop";
+      document.getElementById("dist-val").textContent = fmt(maxD) + " m";
+      document.getElementById("s-count").textContent = pool ? (100 * n / pool).toFixed(1) + "%" : "–";
+      document.getElementById("s-text").textContent = fmt(n) + " of " + fmt(pool) + " crashes" + (yr ? " in " + yr : "") + " were within " + fmt(maxD) + " m of " + what + ".";
+      var top = Math.max.apply(null, hist) || 1, w = 100 / bins;
+      document.getElementById("hist").innerHTML = '<svg viewBox="0 0 100 44" preserveAspectRatio="none">' + hist.map(function (v, b) {
+        var h = 40 * v / top;
+        return '<rect x="' + (b * w + 0.4).toFixed(2) + '" y="' + (42 - h).toFixed(2) + '" width="' + (w - 0.8).toFixed(2) + '" height="' + h.toFixed(2) + '" rx="0.6"><title>' +
+          Math.round(b * maxD / bins) + "–" + Math.round((b + 1) * maxD / bins) + " m: " + v + " crashes</title></rect>";
+      }).join("") + '</svg><div class="axis"><span>0 m</span><span>distance</span><span>' + fmt(maxD) + " m</span></div>";
+      document.getElementById("sevbar").innerHTML = n ? sev.map(function (v, s) {
+        return v ? '<i style="width:' + (100 * v / n).toFixed(2) + "%;background:" + SEV_COLORS[s] + '" title="' + esc(D.sev[s]) + ": " + v + '"></i>' : "";
+      }).join("") : "";
+      document.getElementById("s-severe").textContent = n ? "Fatal or serious injury: " + (100 * (sev[3] + sev[4]) / n).toFixed(1) + "% of these crashes (" + sev[4] + " fatal)." : "No crashes in this selection.";
+    }
+
+    refBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        refBtns.forEach(function (o) { o.classList.toggle("on", o === b); });
+        ref = +b.getAttribute("data-ref"); update();
+      });
+    });
+    distEl.addEventListener("input", update);
+    yearEl.addEventListener("change", update);
+    document.getElementById("show-stops").addEventListener("change", function (e) {
+      if (e.target.checked) { stops.addTo(smap); } else { smap.removeLayer(stops); }
+    });
+    update();
+  }).catch(function () {
+    document.getElementById("s-text").textContent = "The crash data could not be loaded.";
+  });
 })();

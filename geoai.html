@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=33">
-  <link rel="stylesheet" href="geoai.css?v=33">
+  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="stylesheet" href="geoai.css?v=34">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +24,8 @@
         <a href="index.html">← Home</a>
         <a href="#provo">Provo land cover</a>
         <a href="#apps">Earth Engine apps</a>
-        <a href="#work">Notebooks &amp; research</a>
+        <a href="#safety">Crashes &amp; transit</a>
+        <a href="#work">More work</a>
         <a class="cta" href="index.html#contact">Contact ↗</a>
       </nav>
     </div>
@@ -109,14 +110,75 @@
       </div>
     </section>
 
-    <section class="section" id="work">
+    <section class="section" id="safety">
       <div class="wrap">
         <header class="sec-head">
           <div>
-            <span class="kicker">03 / Notebooks &amp; research</span>
+            <span class="kicker">03 / Road safety</span>
+            <h2>Pedestrian crashes and <em>transit.</em></h2>
+          </div>
+          <p>3,907 pedestrian crashes in the Utah Transit Authority service area, 2019–2023, measured against intersections and bus stops.</p>
+        </header>
+
+        <div class="lulc">
+          <div class="lulc-map">
+            <div id="smap" role="img" aria-label="Interactive map of pedestrian crashes and transit stops"></div>
+            <div class="lulc-controls">
+              <ul class="sev-key" id="sev-key"></ul>
+              <label class="check"><input type="checkbox" id="show-stops"> Show transit stops</label>
+            </div>
+          </div>
+
+          <aside class="lulc-side">
+            <h3>Distance explorer</h3>
+            <div class="seg wide" role="group" aria-label="Measure distance to">
+              <button type="button" data-ref="5" class="on">Nearest intersection</button>
+              <button type="button" data-ref="6">Nearest transit stop</button>
+            </div>
+            <label class="range-label" for="dist">Within <b id="dist-val">200 m</b></label>
+            <input id="dist" type="range" min="25" max="2000" step="25" value="200">
+            <label class="range-label" for="year">Year</label>
+            <select id="year"><option value="0">2019–2023</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option></select>
+            <div class="metric">
+              <b id="s-count">–</b>
+              <span id="s-text"></span>
+            </div>
+            <div class="hist" id="hist" role="img" aria-label="Histogram of crash distances"></div>
+            <div class="sevbar" id="sevbar" role="img" aria-label="Severity breakdown"></div>
+            <p class="total" id="s-severe"></p>
+          </aside>
+        </div>
+
+        <div class="method">
+          <div>
+            <h3>What the data shows</h3>
+            <ul>
+              <li><b>Crashes cluster at intersections.</b> 85% happened within 100 m of one, and 95% within 200 m.</li>
+              <li><b>Many are near transit.</b> 47% were within 100 m of a stop and 61% within 200 m. Stops sit where people walk, so this shows exposure, not that stops cause crashes.</li>
+              <li><b>Darkness is the strongest signal for severity.</b> 16% of daylight crashes were fatal or serious, against 40% on dark, unlit roads.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Severity model</h3>
+            <ul>
+              <li><b>Task.</b> Predict whether a pedestrian crash was fatal (187 of 3,907) with gradient-boosted trees (XGBoost).</li>
+              <li><b>Inputs.</b> Weather, day of week, speed involvement, older or teenage driver, and the two distances.</li>
+              <li><b>Result.</b> ROC AUC of 0.72 in five-fold cross-validation, rising to 0.79 when light condition and hour of day are added.</li>
+            </ul>
+            <p class="src">Distances were first computed in Google Earth Engine with geemap. <a href="https://colab.research.google.com/drive/1SW_6lL-KankEs-vDj8prsvMQDufiFNRo?usp=sharing" target="_blank" rel="noopener">Open the notebook ↗</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" id="work">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <span class="kicker">04 / Research &amp; tools</span>
             <h2>Spatial analysis and <em>research.</em></h2>
           </div>
-          <p>Notebooks, published studies and tools built on satellite and geospatial data.</p>
+          <p>Published studies and tools built on satellite and geospatial data.</p>
         </header>
         <div class="project-grid geo-grid" id="work-grid"></div>
       </div>
@@ -131,6 +193,6 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="geoai.js?v=33"></script>
+  <script src="geoai.js?v=34"></script>
 </body>
 </html>
