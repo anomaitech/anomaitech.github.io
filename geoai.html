@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoAI · Henok Teklu</title>
+  <meta name="description" content="GeoAI work by Henok Teklu: a land-cover map of Provo, Utah from Sentinel-2, Google Earth Engine apps, and geospatial machine-learning notebooks.">
+  <meta name="theme-color" content="#0b2233">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2233'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='%237fd6cf'%3EHT%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="geoai.css?v=32">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html"><span class="mono">HT</span><span>Henok <b>Teklu</b></span></a>
+      <nav id="nav-links" aria-label="Sections">
+        <a href="index.html">← Home</a>
+        <a href="#provo">Provo land cover</a>
+        <a href="#apps">Earth Engine apps</a>
+        <a href="#work">Notebooks &amp; research</a>
+        <a class="cta" href="index.html#contact">Contact ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero geo-hero" id="top">
+      <div class="wrap">
+        <span class="pill">GeoAI</span>
+        <h1>Machine learning for <em>maps</em> and <em>satellite data.</em></h1>
+        <p class="geo-lead">Land-cover and crop-type mapping, groundwater from satellite gravity, and spatial analysis of road safety. Each item below links to a map, an app or the code.</p>
+      </div>
+    </section>
+
+    <section class="section" id="provo">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <span class="kicker">01 / Land cover</span>
+            <h2>Provo, Utah at <em>10 metres.</em></h2>
+          </div>
+          <p>A random-forest land-cover map of the city from summer 2026 Sentinel-2 imagery.</p>
+        </header>
+
+        <div class="lulc">
+          <div class="lulc-map">
+            <div id="map" role="img" aria-label="Interactive land-cover map of Provo, Utah"></div>
+            <div class="lulc-controls">
+              <label for="opacity">Land-cover opacity</label>
+              <input id="opacity" type="range" min="0" max="100" value="85">
+              <div class="seg" role="group" aria-label="Basemap">
+                <button type="button" data-base="light" class="on">Map</button>
+                <button type="button" data-base="sat">Satellite</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="lulc-side">
+            <h3>Area by class</h3>
+            <ul class="legend" id="legend"></ul>
+            <p class="total" id="total"></p>
+            <div class="metric">
+              <b>80%</b>
+              <span>agreement with ESA WorldCover on 1.8 million held-out pixels (72% on the held-out part inside the city)</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="method">
+          <div>
+            <h3>How it was made</h3>
+            <ol>
+              <li><b>Imagery.</b> Six cloud-free Sentinel-2 L2A scenes from 15 June to 8 September 2026, cloud-masked and reduced to a median composite.</li>
+              <li><b>Features.</b> Six bands, four spectral indices (NDVI, NDWI, NDBI, MNDWI), the seasonal spread and peak of NDVI, and elevation and slope from the Copernicus 30 m DEM.</li>
+              <li><b>Training.</b> 150,000 pixels labelled from ESA WorldCover 2021, sampled over the city and a 4 km buffer.</li>
+              <li><b>Model.</b> A random forest of 300 trees, tested on 1 km blocks that were kept out of training.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>What to keep in mind</h3>
+            <ul>
+              <li>The labels come from another satellite product, not from field surveys. The 80% figure is agreement with that product, not ground-truth accuracy.</li>
+              <li>Water and trees are mapped most reliably. Bare ground and cropland are the weakest classes and are often confused with built-up land and grassland.</li>
+              <li>The labels are from 2021 and the imagery from 2026, so some disagreement is real change.</li>
+            </ul>
+            <p class="src">Data: Copernicus Sentinel-2 (ESA), ESA WorldCover 2021 v200, Copernicus DEM GLO-30, US Census Bureau city boundary (2023).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" id="apps">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <span class="kicker">02 / Google Earth Engine</span>
+            <h2>Earth Engine <em>apps.</em></h2>
+          </div>
+          <p>Public apps that run in the browser. Each opens on Google Earth Engine.</p>
+        </header>
+        <div class="project-grid geo-grid" id="apps-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <span class="kicker">03 / Notebooks &amp; research</span>
+            <h2>Spatial analysis and <em>research.</em></h2>
+          </div>
+          <p>Notebooks, published studies and tools built on satellite and geospatial data.</p>
+        </header>
+        <div class="project-grid geo-grid" id="work-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span id="footer-text"></span>
+      <a href="index.html">Back to the main site ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="geoai.js?v=32"></script>
+</body>
+</html>

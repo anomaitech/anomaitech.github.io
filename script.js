@@ -272,7 +272,7 @@
 
   document.getElementById("nav-links").innerHTML = sections.map(function (s) {
     return '<a href="#' + s.id + '">' + esc(s.nav) + "</a>";
-  }).join("") + (contactHtml ? '<a class="cta" href="#contact">Contact ↗</a>' : "");
+  }).join("") + '<a href="geoai.html">GeoAI</a>' + (contactHtml ? '<a class="cta" href="#contact">Contact ↗</a>' : "");
 
   document.getElementById("footer-text").textContent =
     "© " + new Date().getFullYear() + " " + (p.name || "");
