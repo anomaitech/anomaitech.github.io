@@ -18,6 +18,27 @@
 
   var APPS = [
     {
+      where: "Utah, USA",
+      title: "Great Salt Lake surface water, 1984–2026",
+      text: "Maps the lake's open water every year from Landsat with a water index. Move the year slider or click the chart to compare any year with the 1987 high stand. Open water fell from about 6,250 km² in 1986 to a low of about 2,440 km² in 2022.",
+      tags: ["Landsat", "Water index (MNDWI)", "Time series"],
+      links: [["Open app ↗", "https://legeberew.projects.earthengine.app/view/great-salt-lake-surface-water"]]
+    },
+    {
+      where: "Pakistan · Mozambique",
+      title: "Flood mapping from Sentinel-1 radar",
+      text: "Detects flooding by comparing radar images from a dry reference period with images taken during the flood. Radar sees through cloud, so it works while it is still raining. Covers the 2022 Sindh monsoon floods and Cyclone Idai at Beira in 2019.",
+      tags: ["Sentinel-1 SAR", "Change detection", "Disaster response"],
+      links: [["Open app ↗", "https://legeberew.projects.earthengine.app/view/sentinel-1-flood-mapping"]]
+    },
+    {
+      where: "Utah County, USA",
+      title: "Irrigated land and crop water use",
+      text: "Finds irrigated fields as cultivated land that stays green in midsummer, then measures their April to October water use from OpenET satellite evapotranspiration. In 2024 about 195 km² were irrigated and used roughly 145 million m³ of water.",
+      tags: ["Sentinel-2", "OpenET", "Irrigation"],
+      links: [["Open app ↗", "https://legeberew.projects.earthengine.app/view/utah-county-irrigation-water-use"]]
+    },
+    {
       where: "Miandoab, Iran",
       title: "Crop type classification",
       text: "Maps crop types across the Miandoab Irrigation Scheme from seasonal Sentinel-2 composites. Pick a classifier (SVM, CART, gradient boosting, k-nearest neighbours or random forest) and compare its accuracy and the area of each crop.",
