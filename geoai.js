@@ -39,6 +39,13 @@
       links: [["Open app ↗", "https://legeberew.projects.earthengine.app/view/utah-county-irrigation-water-use"]]
     },
     {
+      where: "Ethiopia · 11 regions",
+      title: "Dry-season irrigated land and crop water use",
+      text: "Finds likely irrigated fields as cropland that stays green from mid-January to March and is clearly greener than cropland around it, then measures their water use from FAO WaPOR evapotranspiration. Pick a region and a year from 2021 to 2026. In 2026 it finds about 5,950 km² nationwide, using roughly 1,230 million m³ of water.",
+      tags: ["Sentinel-2", "FAO WaPOR", "Irrigation"],
+      links: [["Open app ↗", "https://legeberew.projects.earthengine.app/view/ethiopia-irrigation-water-use"]]
+    },
+    {
       where: "Miandoab, Iran",
       title: "Crop type classification",
       text: "Maps crop types across the Miandoab Irrigation Scheme from seasonal Sentinel-2 composites. Pick a classifier (SVM, CART, gradient boosting, k-nearest neighbours or random forest) and compare its accuracy and the area of each crop.",
