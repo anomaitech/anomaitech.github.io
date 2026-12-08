@@ -20,7 +20,7 @@
     {
       where: "Utah, USA",
       title: "Great Salt Lake surface water, 1984–2026",
-      text: "Maps the lake's open water every year from Landsat with a water index. Move the year slider or click the chart to compare any year with the 1987 high stand. Open water fell from about 6,250 km² in 1986 to a low of about 2,440 km² in 2022.",
+      text: "Maps open water on the lake itself every year from Landsat with a water index, leaving out Willard Bay, Utah Lake and other nearby water. Move the year slider or click the chart to compare any year with the 1987 high stand. Open water fell from about 5,840 km² in 1986 to a low of about 2,290 km² in 2016, and was about 2,340 km² in 2022.",
       tags: ["Landsat", "Water index (MNDWI)", "Time series"],
       links: [["Open app ↗", "https://legeberew.projects.earthengine.app/view/great-salt-lake-surface-water"]]
     },
