@@ -40,8 +40,8 @@
     },
     {
       where: "Ethiopia · 11 regions",
-      title: "Dry-season irrigated land and crop water use",
-      text: "Finds likely irrigated fields as cropland that stays green from mid-January to March and is clearly greener than cropland around it, then measures their water use from FAO WaPOR evapotranspiration. Pick a region and a year from 2019 to 2026. In 2026 it finds about 5,950 km² nationwide, using roughly 1,230 million m³ of water.",
+      title: "Change in dry-season irrigated land and water use",
+      text: "Tracks how likely irrigated land and its water use have changed in each region since 2018, the base year. Irrigated fields are cropland that stays green from mid-January to March and is clearly greener than cropland around it; water use comes from FAO WaPOR evapotranspiration. Nationally, irrigated land in 2026 is about 50% above 2018, and in Tigray about 170% above. Zoom in to see fields gained and lost since 2018.",
       tags: ["Sentinel-2", "FAO WaPOR", "Irrigation"],
       links: [["Open app ↗", "https://legeberew.projects.earthengine.app/view/ethiopia-irrigation-water-use"]]
     },
