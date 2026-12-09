@@ -46,6 +46,13 @@
       links: [["Open app ↗", "https://legeberew.projects.earthengine.app/view/ethiopia-irrigation-water-use"]]
     },
     {
+      where: "Ethiopia · 2017–2025",
+      title: "Crop types from Google satellite embeddings",
+      text: "Separates maize, wheat and barley, and other annual crops using Google's AlphaEarth satellite embeddings, a 64-number summary of every 10 m pixel for each year. A random forest trained on ESA WorldCereal 2021 labels agrees with that product on 76% of 2,221 samples from held-out blocks. Move the year slider, or click a field to see its crop class in each year.",
+      tags: ["Satellite embeddings", "Random forest", "Crop mapping"],
+      links: [["Open app ↗", "https://legeberew.projects.earthengine.app/view/ethiopia-crop-types"]]
+    },
+    {
       where: "Miandoab, Iran",
       title: "Crop type classification",
       text: "Maps crop types across the Miandoab Irrigation Scheme from seasonal Sentinel-2 composites. Pick a classifier (SVM, CART, gradient boosting, k-nearest neighbours or random forest) and compare its accuracy and the area of each crop.",
