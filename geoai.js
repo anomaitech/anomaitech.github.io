@@ -40,9 +40,9 @@
     },
     {
       where: "Ethiopia · 11 regions",
-      title: "Change in dry-season irrigated land and water use",
-      text: "Tracks how likely irrigated land and its water use have changed in each region since 2018, the base year. Irrigated fields are cropland that stays green from mid-January to March and is clearly greener than cropland around it; water use comes from FAO WaPOR evapotranspiration. Nationally, the 2026 figure is about 50% above 2018. The measure also rises in wet years, so it shows dry-season greenness on cropland and is not proof of new irrigation. Zoom in to see fields gained and lost since 2018.",
-      tags: ["Sentinel-2", "FAO WaPOR", "Irrigation"],
+      title: "Change in cropland greenness and water use since 2018",
+      text: "Compares each year with 2018, region by region, in two seasons. The main rainy season (June to October) covers all cropland, nearly all of it rain-fed, using MODIS greenness and FAO WaPOR evapotranspiration. January to March shows cropland that stays green, which is irrigation in most places and belg rain in others. Greenness follows the weather and cannot tell a planted field from a weedy fallow, so the figures describe how the season went and not how much land was farmed.",
+      tags: ["MODIS", "Sentinel-2", "FAO WaPOR"],
       links: [["Open app ↗", "https://legeberew.projects.earthengine.app/view/ethiopia-irrigation-water-use"]]
     },
     {
