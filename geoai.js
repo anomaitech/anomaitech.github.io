@@ -25,9 +25,9 @@
       links: [["Open app ↗", "https://legeberew.projects.earthengine.app/view/great-salt-lake-surface-water"]]
     },
     {
-      where: "Pakistan · Mozambique",
+      where: "USA · Pakistan · Mozambique",
       title: "Flood mapping from Sentinel-1 radar",
-      text: "Detects flooding by comparing radar images from a dry reference period with images taken during the flood. Radar sees through cloud, so it works while it is still raining. Covers the 2022 Sindh monsoon floods and Cyclone Idai at Beira in 2019.",
+      text: "Detects flooding by comparing radar images from a dry reference period with images taken during the flood. Radar sees through cloud, so it works while it is still raining. Covers the March 2019 Missouri River flood in Nebraska and Iowa, Hurricane Harvey near Houston in 2017, the 2022 Sindh monsoon floods and Cyclone Idai at Beira in 2019.",
       tags: ["Sentinel-1 SAR", "Change detection", "Disaster response"],
       links: [["Open app ↗", "https://legeberew.projects.earthengine.app/view/sentinel-1-flood-mapping"]]
     },
@@ -51,6 +51,13 @@
       text: "Separates maize, wheat and barley, and other annual crops using Google's AlphaEarth satellite embeddings, a 64-number summary of every 10 m pixel for each year. A random forest trained on ESA WorldCereal 2021 labels agrees with that product on 76% of 2,221 samples from held-out blocks. Move the year slider, or click a field to see its crop class in each year.",
       tags: ["Satellite embeddings", "Random forest", "Crop mapping"],
       links: [["Open app ↗", "https://legeberew.projects.earthengine.app/view/ethiopia-crop-types"]]
+    },
+    {
+      where: "Nebraska, USA · 2017–2025",
+      title: "Crop types from Google satellite embeddings",
+      text: "Maps corn, soybeans, winter wheat, alfalfa and sorghum field by field from Google's AlphaEarth satellite embeddings. A random forest trained on the USDA Cropland Data Layer for 2022 agrees with the USDA map on 84% of held-out samples for that year and on 91% for 2024, a year it never saw. Switch between the model and the USDA map, or click a field to compare them year by year.",
+      tags: ["Satellite embeddings", "USDA CDL", "Crop mapping"],
+      links: [["Open app ↗", "https://legeberew.projects.earthengine.app/view/nebraska-crop-types"]]
     },
     {
       where: "Miandoab, Iran",
