@@ -99,7 +99,7 @@ window.SITE = {
     },
     {
       group: "Programming & data",
-      items: ["Python (NumPy, Pandas)", "R", "SQL", "JavaScript", "Django", "Flutter", "Docker", "Git", "Tethys Platform"],
+      items: ["Python (NumPy, Pandas)", "R", "SQL", "JavaScript", "Django", "Flutter", "Docker", "Git", "SLURM (HPC)", "Tethys Platform"],
     },
   ],
 
