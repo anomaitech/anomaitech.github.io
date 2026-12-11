@@ -234,7 +234,7 @@ window.SITE = {
     },
     {
       role: "PhD Candidate, Applied Artificial Intelligence",
-      org: "Alma Mater Europaea, Slovenia (online)",
+      org: "Alma Mater Europaea, Slovenia",
       period: "Expected Dec 2027",
       text: "Spiking neural networks and reinforcement learning for civil and environmental systems, including road safety. GPA 9.9/10.",
     },
