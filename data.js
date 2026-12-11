@@ -325,7 +325,7 @@ window.SITE = {
           authors: "Teklu, H., Jones, N., Williams, G.P., & Nelson, J.",
           year: "2025",
           title: "Assessing Groundwater Storage Change in the Great Salt Lake Basin Using GRACE Data with Leakage Correction and In-Situ Well Validation",
-          venue: "AGU Fall Meeting 2025, H31N-1251",
+          venue: "Poster, AGU Fall Meeting 2025, H31N-1251",
           link: "",
         },
         {
