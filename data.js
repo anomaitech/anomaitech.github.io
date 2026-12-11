@@ -106,10 +106,10 @@ window.SITE = {
   projects: [
     {
       title: "CanalForge",
-      period: "Terrain-aware irrigation network design",
+      period: "AI-based automatic irrigation network layout",
       description:
-        "Takes DEM, LiDAR, or survey terrain plus a command area, clusters it into zones, and designs main, secondary, and tertiary canals with reservoirs and pumps, including cut/fill volumes. Fully parametric with real-time regeneration. Validated by partially recreating the 60,000 ha Tendaho scheme (~60 km main canal, 98% coverage).",
-      tags: ["Irrigation design", "Terrain analysis", "Parametric"],
+        "An AI-based tool for automatic canal layout. Takes DEM, LiDAR, or survey terrain plus a command area, clusters it into zones, and designs main, secondary, and tertiary canals with reservoirs and pumps, including cut/fill volumes. Fully parametric with real-time regeneration. Validated by partially recreating the 60,000 ha Tendaho scheme (~60 km main canal, 98% coverage).",
+      tags: ["Irrigation design", "AI", "Automatic layout"],
       link: "",
       repo: "",
     },
