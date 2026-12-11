@@ -123,6 +123,24 @@ window.SITE = {
       repo: "https://github.com/anomaitech/geoglows_grid_runoff_correction",
     },
     {
+      title: "Crop Mapping from Satellite Embeddings",
+      period: "GeoAI · Google Earth Engine app",
+      description:
+        "Maps corn, soybeans, winter wheat, alfalfa, and sorghum across Nebraska, field by field, from Google's AlphaEarth satellite embeddings. A random forest trained on the USDA Cropland Data Layer for 2022 agrees with the USDA map on 91% of held-out samples for 2024, a year it never saw.",
+      tags: ["GeoAI", "Satellite embeddings", "Crop mapping"],
+      link: "https://legeberew.projects.earthengine.app/view/nebraska-crop-types",
+      repo: "",
+    },
+    {
+      title: "GeoAI Earth Engine Apps",
+      period: "GeoAI · Public web apps",
+      description:
+        "A set of public Earth Engine apps and maps: flood mapping from Sentinel-1 radar (Missouri River 2019, Hurricane Harvey 2017), Great Salt Lake surface water since 1984, irrigated land and crop water use in Utah County, and a 10 m land-cover map of Provo, Utah.",
+      tags: ["GeoAI", "Sentinel-1/2", "Google Earth Engine"],
+      link: "./geoai.html",
+      repo: "",
+    },
+    {
       title: "Great Salt Lake Basin Groundwater Story",
       period: "Interactive presentation",
       description:

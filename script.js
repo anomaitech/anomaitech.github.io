@@ -160,7 +160,7 @@
   if (has(S.projects)) {
     add({
       id: "projects", nav: "Projects", kicker: "Selected work", title: "Featured *projects.*",
-      blurb: "Engineering design tools and water research software. Links are shown where the code or a live version is public.",
+      blurb: "Engineering design tools, water research software, and GeoAI apps. Links are shown where the code or a live version is public.",
       html: '<div class="project-grid">' + S.projects.map(function (x, n) {
         var links = link("View project ↗", x.link) + link("Source code ↗", x.repo);
         return '<article class="project reveal">' + banner(n, x.period) + '<div class="project-body">' +
