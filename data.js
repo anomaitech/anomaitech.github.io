@@ -185,15 +185,6 @@ window.SITE = {
       link: "https://arxiv.org/abs/2609.31671",
       repo: "https://github.com/anomaitech/anomaitech-unsupervised_snn_pedx",
     },
-    {
-      title: "Spiking Actor-Critic RL Agent",
-      period: "snnTorch · PyTorch",
-      description:
-        "An actor-critic agent built from spiking neurons and trained on the CartPole control benchmark, testing event-driven networks for low-power sequential decision-making.",
-      tags: ["Spiking neural networks", "Reinforcement learning"],
-      link: "",
-      repo: "",
-    },
   ],
 
   experience: [
