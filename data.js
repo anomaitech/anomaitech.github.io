@@ -55,8 +55,8 @@ window.SITE = {
       text: "Dams, irrigation networks, and water-supply systems, with terrain-aware tools that speed up layout and sizing.",
     },
     {
-      title: "Groundwater & Earth observation",
-      text: "Estimating storage change from GRACE/GRACE-FO, GLDAS, CHIRPS, and sparse in-situ well records.",
+      title: "GeoAI & Earth observation",
+      text: "Machine learning on satellite data: mapping land cover, crops, and floods from Sentinel-1/2 and satellite embeddings, and estimating groundwater storage change from GRACE/GRACE-FO, GLDAS, CHIRPS, and well records.",
     },
     {
       title: "Road safety",
