@@ -248,7 +248,7 @@ window.SITE = {
       role: "MSc, Software Engineering",
       org: "Sheba University, Ethiopia",
       period: "2017",
-      text: "Thesis project: a student information management system.",
+      text: "Thesis project: a student information management system. GPA 3.7/4.0.",
     },
     {
       role: "BSc, Water Resources & Environmental Engineering",
