@@ -83,7 +83,7 @@ window.SITE = {
     },
     {
       group: "Hydrologic & hydraulic",
-      items: ["HEC-HMS", "HEC-RAS", "MODFLOW", "GMS", "WMS", "SMS", "WEAP", "WaterCAD", "AutoCAD", "Civil 3D"],
+      items: ["HEC-HMS", "HEC-RAS", "MIKE SHE", "MODFLOW", "GMS", "WMS", "SMS", "WEAP", "WaterCAD", "AutoCAD", "Civil 3D"],
     },
     {
       group: "Earth observation & GIS",
