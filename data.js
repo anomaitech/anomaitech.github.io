@@ -98,6 +98,10 @@ window.SITE = {
       items: ["PyTorch", "TensorFlow", "snnTorch", "scikit-learn"],
     },
     {
+      group: "Data types",
+      items: ["Climate & reanalysis data", "Satellite imagery (optical, radar, gravity)", "Terrain (DEM, LiDAR)", "Event-camera (DVS) streams", "Images & video", "Sparse, noisy sensor time series"],
+    },
+    {
       group: "Programming & data",
       items: ["Python (NumPy, Pandas)", "R", "SQL (PostgreSQL, PostGIS)", "JavaScript", "Django", "Flutter", "Docker", "Git", "SLURM (HPC)", "Tethys Platform"],
     },
