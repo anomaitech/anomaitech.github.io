@@ -83,11 +83,11 @@ window.SITE = {
     },
     {
       group: "Hydrologic & hydraulic",
-      items: ["HEC-HMS", "HEC-RAS", "WMS", "SMS", "WaterCAD", "AutoCAD", "Civil 3D"],
+      items: ["HEC-HMS", "HEC-RAS", "MODFLOW", "GMS", "WMS", "SMS", "WEAP", "WaterCAD", "AutoCAD", "Civil 3D"],
     },
     {
       group: "Earth observation & GIS",
-      items: ["GRACE/GRACE-FO", "GLDAS", "ERA5", "CHIRPS", "Sentinel-1/2", "EMIT", "Google Earth Engine", "ArcGIS", "QGIS"],
+      items: ["GRACE/GRACE-FO", "GLDAS", "ERA5", "CHIRPS", "Sentinel-1/2", "EMIT", "Google Earth Engine", "geemap", "xarray", "rasterio", "GeoPandas", "GDAL", "ArcGIS", "QGIS"],
     },
     {
       group: "Artificial intelligence",
