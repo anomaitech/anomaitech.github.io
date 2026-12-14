@@ -319,6 +319,13 @@ window.SITE = {
       group: "Conference presentations",
       items: [
         {
+          authors: "Teklu, H., & Sakhai, M.",
+          year: "2026",
+          title: "Fast Event-Driven Pedestrian Crossing Detection Using Spiking Neural Networks with Adaptive Modulation",
+          venue: "Paper presentation (virtual), Intelligent Systems Conference (IntelliSys) 2026, Amsterdam, 3–4 September 2026",
+          link: "",
+        },
+        {
           authors: "Teklu, H.",
           year: "2026",
           title: "Groundwater research in the Great Salt Lake Basin", // replace with the exact talk title
