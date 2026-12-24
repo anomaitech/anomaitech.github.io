@@ -91,7 +91,7 @@ window.SITE = {
     },
     {
       group: "Artificial intelligence",
-      items: ["Deep learning", "GeoAI", "Liquid neural networks (CfC/LTC)", "Spiking neural networks", "Reinforcement learning", "Time-series imputation", "Matrix completion", "Computer vision", "Physics-informed ML"],
+      items: ["Deep learning", "GeoAI", "Liquid neural networks (CfC/LTC)", "Spiking neural networks", "Reinforcement learning", "Time-series imputation", "Matrix completion", "Computer vision", "Vision transformers", "Geospatial foundation models", "Physics-informed ML"],
     },
     {
       group: "AI/ML frameworks",
@@ -134,6 +134,15 @@ window.SITE = {
       tags: ["GeoAI", "Satellite embeddings", "Crop mapping"],
       link: "https://legeberew.projects.earthengine.app/view/nebraska-crop-types",
       repo: "",
+    },
+    {
+      title: "Flood Mapping with a Vision Transformer",
+      period: "GeoAI · Geospatial foundation model",
+      description:
+        "Fine-tuned Prithvi-EO-2.0, the NASA/IBM vision transformer pretrained on Landsat and Sentinel-2 imagery, to map flood water from Sentinel-1 and Sentinel-2 on the Sen1Floods11 dataset. It matches a tuned spectral-index baseline on the test set (0.80 vs 0.79 IoU) and beats it on a flood event held out of training (0.77 vs 0.71 IoU).",
+      tags: ["GeoAI", "Vision transformer", "Flood mapping"],
+      link: "",
+      repo: "https://github.com/anomaitech/flood-vit",
     },
     {
       title: "GeoAI Earth Engine Apps",

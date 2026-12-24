@@ -84,6 +84,13 @@
 
   var WORK = [
     {
+      where: "Deep learning · Global floods",
+      title: "Flood mapping with a vision transformer",
+      text: "Prithvi-EO-2.0, the NASA/IBM geospatial foundation model, fine-tuned to map flood water from Sentinel-1 and Sentinel-2 on Sen1Floods11. It matches a tuned spectral-index baseline on the test set (0.80 vs 0.79 IoU) and beats it on a flood event held out of training (0.77 vs 0.71 IoU).",
+      tags: ["Vision transformer", "Sentinel-1/2", "Flood mapping"],
+      links: [["Code ↗", "https://github.com/anomaitech/flood-vit"]]
+    },
+    {
       where: "Published study · Utah",
       title: "Groundwater storage in the Great Salt Lake Basin",
       text: "Basin-wide groundwater storage change for 2002–2024 from GRACE and GRACE-FO satellite gravity, GLDAS, CHIRPS and well records, checked against an independent GPS-based estimate.",
