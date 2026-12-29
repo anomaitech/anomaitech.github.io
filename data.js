@@ -238,10 +238,10 @@ window.SITE = {
     },
     {
       role: "Co-founder",
-      org: "Two startups in Ethiopia",
+      org: "Bitech and EasyMed, Ethiopia",
       period: "",
       points: [
-        "Co-founded two startups in Ethiopia, one working in agriculture and one in healthcare.",
+        "Co-founded two startups in Ethiopia: Bitech, an agriculture company focused on irrigation, and EasyMed, in healthcare.",
         "Served as CEO and CTO, and wrote software as a developer.",
       ],
     },
