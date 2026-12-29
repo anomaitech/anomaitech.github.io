@@ -242,6 +242,7 @@ window.SITE = {
       period: "",
       points: [
         "Co-founded two startups in Ethiopia, one working in agriculture and one in healthcare.",
+        "Served as CEO and CTO, and wrote software as a developer.",
       ],
     },
   ],
