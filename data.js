@@ -236,6 +236,14 @@ window.SITE = {
         "2012–2013 · Design engineer: Welkayt main canal, in collaboration with Oromia Water Works Design and Supervision Enterprise.",
       ],
     },
+    {
+      role: "Co-founder",
+      org: "Two startups in Ethiopia",
+      period: "",
+      points: [
+        "Co-founded two startups in Ethiopia, one working in agriculture and one in healthcare.",
+      ],
+    },
   ],
 
   education: [
